@@ -14,18 +14,20 @@ const passwordRules = [
 function isValidEmailSyntax(value) {
   const email = String(value || '').trim();
   if (!email || email.length > 254 || email.indexOf('@') !== email.lastIndexOf('@')) return false;
-  const [local, domain] = email.split('@');
-  if (!local || local.length > 64 || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+  const parts = email.split('@');
+  if (parts.length !== 2) return false;
+  const [local, domain] = parts;
+  if (!local || !domain || local.length > 64 || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
   const atom = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+$/;
   if (!local.split('.').every(part => atom.test(part))) return false;
-  const labels = domain.split('.');
+  const labels = String(domain || '').split('.');
   if (domain.length > 253 || labels.length < 2) return false;
   if (!labels.every(label => (
     label.length <= 63
     && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)
   ))) return false;
   const tld = labels[labels.length - 1];
-  return tld.length >= 2 && (/^[A-Za-z]{2,63}$/.test(tld) || /^xn--[A-Za-z0-9-]{2,}$/i.test(tld));
+  return Boolean(tld) && tld.length >= 2 && (/^[A-Za-z]{2,63}$/.test(tld) || /^xn--[A-Za-z0-9-]{2,}$/i.test(tld));
 }
 
 export default function Login({ onAuthenticated }) {
