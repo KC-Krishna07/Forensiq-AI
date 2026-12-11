@@ -15,5 +15,9 @@ with gr.Blocks() as demo:
     out = gr.Textbox()
     btn.click(_gpu_warmup, outputs=out)
 
+# Mount FastAPI routes onto Gradio's built-in FastAPI server
+# Check: if your backend routes already start with /api (e.g., @app.get("/api/health")),
+# mounting at "/" keeps them at /api/health.
 demo.launch(server_name="0.0.0.0", server_port=7860, prevent_thread_lock=True)
-demo.app.mount("/api", fastapi_app)
+demo.app.mount("/", fastapi_app)
+demo.block_thread()
