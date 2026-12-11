@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Maya Rao",
+    "email": "maya.rao@example.test",
+    "phone": "+91 90000 10001"
+  },
+  {
+    "name": "Arjun Sen",
+    "email": "arjun.sen@example.test",
+    "phone": "+91 90000 10002"
+  },
+  {
+    "name": "Nina Das",
+    "email": "nina.das@example.test",
+    "phone": "+91 90000 10003"
+  },
+  {
+    "name": "Kabir Shah",
+    "email": "kabir.shah@example.test",
+    "phone": "+91 90000 10004"
+  },
+  {
+    "name": "Ira Menon",
+    "email": "ira.menon@example.test",
+    "phone": "+91 90000 10005"
+  }
+]
