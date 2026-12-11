@@ -1,3 +1,13 @@
+---
+title: Forensiq Backend
+emoji: 🔍
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+app_file: app.py
+app_port: 7860
+---
+
 # ForensiQ AI
 ### An AI-Powered Digital Forensics Investigation Assistant Using Hybrid RAG and Evidence Intelligence
 
