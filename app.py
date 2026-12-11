@@ -15,7 +15,5 @@ with gr.Blocks() as demo:
     out = gr.Textbox()
     btn.click(_gpu_warmup, outputs=out)
 
-app = gr.mount_gradio_app(fastapi_app, demo, path="/")
-
-if __name__ == "__main__":
-    demo.launch(server_name="0.0.0.0", server_port=7860)
+demo.launch(server_name="0.0.0.0", server_port=7860, prevent_thread_lock=True)
+demo.app.mount("/api", fastapi_app)
