@@ -3,7 +3,8 @@ title: Forensiq Backend
 emoji: 🔍
 colorFrom: blue
 colorTo: indigo
-sdk: docker
+sdk: gradio
+app_file: app.py
 app_port: 7860
 ---
 
